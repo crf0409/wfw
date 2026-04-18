@@ -1,0 +1,57 @@
+digraph dataset_structure {
+  graph [rankdir=TB, pad=0.4, nodesep=0.4, ranksep=0.7, bgcolor="white"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, color="#334155", fillcolor="white"];
+  edge [color="#64748B", arrowsize=0.8, penwidth=1.2];
+  root [label="Fault Dataset Collection\n3 datasets | 211 cases | 24 min per case | 1 Hz metrics", fillcolor="#E2E8F0", shape=folder];
+  subgraph cluster_RE2_SS {
+    label="RE2-SS";
+    color="#CBD5E1";
+    style="rounded,filled";
+    fillcolor="#F3F8EF";
+    RE2_SS_meta [label="RE2-SS\nscenarios: 30\nservices: 5\nfaults: 6\ntotal cases: 90", shape=folder, fillcolor="white"];
+    RE2_SS_scenario [label="Scenario folder\n<service>_<fault>\nservices: carts, catalogue, orders, payment, user\nfaults: cpu, delay, disk, loss, mem, socket", fillcolor="#FFFFFF"];
+    RE2_SS_case [label="Case folder\n1 / 2 / 3\nsample: carts_cpu/1", fillcolor="#FFFFFF"];
+    RE2_SS_raw [label="Primary files\nmetrics.csv (1441 x 434)\nlogs.csv (86592 x 7)", fillcolor="#FFFFFF"];
+    RE2_SS_derived [label="Derived views\nsimple_metrics.csv\nlogts.csv", fillcolor="#FFFFFF"];
+    RE2_SS_meta_files [label="Metadata / helpers\ninject_time.txt\ncluster_info.json\npod-node-*.csv", fillcolor="#FFFFFF"];
+    RE2_SS_meta -> RE2_SS_scenario -> RE2_SS_case;
+    RE2_SS_case -> RE2_SS_raw;
+    RE2_SS_case -> RE2_SS_derived;
+    RE2_SS_case -> RE2_SS_meta_files;
+  }
+  root -> RE2_SS_meta;
+  subgraph cluster_RE2_OB {
+    label="RE2-OB";
+    color="#CBD5E1";
+    style="rounded,filled";
+    fillcolor="#EEF6FB";
+    RE2_OB_meta [label="RE2-OB\nscenarios: 30\nservices: 5\nfaults: 6\ntotal cases: 91\nextra case folder: multi-source-data", shape=folder, fillcolor="white"];
+    RE2_OB_scenario [label="Scenario folder\n<service>_<fault>\nservices: checkoutservice, currencyservice, emailservice, productcatalogservice, recommendationservice\nfaults: cpu, delay, disk, loss, mem, socket", fillcolor="#FFFFFF"];
+    RE2_OB_case [label="Case folder\n1 / 2 / 3\nsample: checkoutservice_cpu/1", fillcolor="#FFFFFF"];
+    RE2_OB_raw [label="Primary files\nmetrics.csv (1441 x 418)\nlogs.csv (171322 x 9)\ntraces.csv (391997 x 11)", fillcolor="#FFFFFF"];
+    RE2_OB_derived [label="Derived views\nsimple_metrics.csv\nlogts.csv\ntracets_lat.csv\ntracets_err.csv", fillcolor="#FFFFFF"];
+    RE2_OB_meta_files [label="Metadata / helpers\ninject_time.txt\ncluster_info.json\npod-node-*.csv", fillcolor="#FFFFFF"];
+    RE2_OB_meta -> RE2_OB_scenario -> RE2_OB_case;
+    RE2_OB_case -> RE2_OB_raw;
+    RE2_OB_case -> RE2_OB_derived;
+    RE2_OB_case -> RE2_OB_meta_files;
+  }
+  root -> RE2_OB_meta;
+  subgraph cluster_RE3_OB {
+    label="RE3-OB";
+    color="#CBD5E1";
+    style="rounded,filled";
+    fillcolor="#FBF3EA";
+    RE3_OB_meta [label="RE3-OB\nscenarios: 10\nservices: 4\nfaults: 5\ntotal cases: 30", shape=folder, fillcolor="white"];
+    RE3_OB_scenario [label="Scenario folder\n<service>_<fault>\nservices: adservice, cartservice, currencyservice, emailservice\nfaults: f1, f2, f3, f4, f5", fillcolor="#FFFFFF"];
+    RE3_OB_case [label="Case folder\n1 / 2 / 3\nsample: adservice_f3/1", fillcolor="#FFFFFF"];
+    RE3_OB_raw [label="Primary files\nmetrics.csv (1441 x 394)\nlogs.csv (70558 x 6)\ntraces.csv (165302 x 11)", fillcolor="#FFFFFF"];
+    RE3_OB_derived [label="Derived views\nsimple_metrics.csv", fillcolor="#FFFFFF"];
+    RE3_OB_meta_files [label="Metadata / helpers\ninject_time.txt\nmetrics.png", fillcolor="#FFFFFF"];
+    RE3_OB_meta -> RE3_OB_scenario -> RE3_OB_case;
+    RE3_OB_case -> RE3_OB_raw;
+    RE3_OB_case -> RE3_OB_derived;
+    RE3_OB_case -> RE3_OB_meta_files;
+  }
+  root -> RE3_OB_meta;
+}

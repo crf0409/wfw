@@ -1,0 +1,83 @@
+digraph multimodal_pipeline {
+  graph [rankdir=LR, pad=0.4, nodesep=0.55, ranksep=0.85, bgcolor="white"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, color="#334155", fillcolor="white"];
+  edge [color="#64748B", arrowsize=0.8, penwidth=1.2];
+
+  subgraph cluster_inputs {
+    label="Per-case inputs";
+    color="#CBD5E1";
+    style="rounded,filled";
+    fillcolor="#F8FAFC";
+    metrics [label="metrics.csv\nwide time series\n1 Hz, 24 min, 393-433 metrics", fillcolor="#DBEAFE"];
+    logs [label="logs.csv\nevent table\ntimestamp, container, message", fillcolor="#DCFCE7"];
+    traces [label="traces.csv\nspan table\ntraceID, spanID, service, duration", fillcolor="#FCE7F3"];
+    inject [label="inject_time.txt\nfault split point\n~12 min", fillcolor="#FEF3C7"];
+    clusterinfo [label="cluster_info.json\nlog template dictionary\n(RE2-SS / RE2-OB)", fillcolor="#FEF3C7"];
+  }
+
+  subgraph cluster_processing {
+    label="Preprocess and alignment";
+    color="#CBD5E1";
+    style="rounded,filled";
+    fillcolor="#F8FAFC";
+    split [label="Pre / post injection split", fillcolor="#E2E8F0"];
+    simple [label="simple_metrics.csv\nservice-level compact metrics", fillcolor="#E2E8F0"];
+    logts [label="logts.csv\nlog template counts over time", fillcolor="#E2E8F0"];
+    tracelat [label="tracets_lat.csv\noperation latency counts", fillcolor="#E2E8F0"];
+    traceerr [label="tracets_err.csv\noperation error counts", fillcolor="#E2E8F0"];
+    labels [label="Directory label\nroot service + fault type", fillcolor="#E2E8F0"];
+  }
+
+  subgraph cluster_analysis {
+    label="Analysis tasks";
+    color="#CBD5E1";
+    style="rounded,filled";
+    fillcolor="#F8FAFC";
+    metric_change [label="Metric change / anomaly\nheatmaps, propagation, distinguishability", fillcolor="#F1F5F9"];
+    latency [label="Latency / error shift\nbefore vs after fault", fillcolor="#F1F5F9"];
+    logging [label="Log volume / template pattern\nservice distribution", fillcolor="#F1F5F9"];
+    crossmodal [label="Cross-modal correlation\nmetrics + logs + traces", fillcolor="#F1F5F9"];
+  }
+
+  subgraph cluster_outputs {
+    label="Outputs";
+    color="#CBD5E1";
+    style="rounded,filled";
+    fillcolor="#F8FAFC";
+    csvout [label="CSV summaries\ndata_overview.csv\nmetrics_dimension_comparison.csv", fillcolor="#EDE9FE"];
+    figout [label="Existing figures\nheatmaps, timelines, latency histograms", fillcolor="#EDE9FE"];
+    diagout [label="New diagram assets\nstructure + architecture SVGs", fillcolor="#EDE9FE"];
+  }
+
+  metrics -> split;
+  logs -> split;
+  traces -> split;
+  inject -> split;
+  clusterinfo -> logts;
+
+  metrics -> simple;
+  logs -> logts;
+  traces -> tracelat;
+  traces -> traceerr;
+  inject -> labels;
+
+  split -> metric_change;
+  split -> latency;
+  split -> logging;
+  simple -> metric_change;
+  logts -> logging;
+  tracelat -> latency;
+  traceerr -> latency;
+  labels -> metric_change;
+  labels -> crossmodal;
+  simple -> crossmodal;
+  logts -> crossmodal;
+  tracelat -> crossmodal;
+
+  metric_change -> csvout;
+  metric_change -> figout;
+  latency -> figout;
+  logging -> figout;
+  crossmodal -> figout;
+  crossmodal -> diagout;
+}

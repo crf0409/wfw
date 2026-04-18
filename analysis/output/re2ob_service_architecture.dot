@@ -1,0 +1,34 @@
+digraph re2ob_service_architecture {
+  graph [rankdir=TB, pad=0.4, nodesep=0.55, ranksep=0.8, bgcolor="white"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, color="#334155"];
+  edge [fontname="Helvetica", fontsize=10, arrowsize=0.8];
+  label="RE2-OB Service Architecture (trace-derived from checkoutservice_cpu/1)";
+  labelloc="t";
+
+  legend1 [label="Orange: fault-targeted services in RE2-OB", shape=note, fillcolor="#FEF3C7", color="#A16207"];
+  legend2 [label="Blue: supporting services observed in traces", shape=note, fillcolor="#DBEAFE", color="#1D4ED8"];
+
+  { rank=min; frontendservice; }
+  { rank=same; recommendationservice; currencyservice; productcatalogservice; checkoutservice; }
+  { rank=max; paymentservice; emailservice; }
+
+  checkoutservice [label="checkoutservice", fillcolor="#FFEDD5"];
+  currencyservice [label="currencyservice", fillcolor="#FFEDD5"];
+  emailservice [label="emailservice", fillcolor="#FFEDD5"];
+  frontendservice [label="frontendservice", fillcolor="#DBEAFE"];
+  paymentservice [label="paymentservice", fillcolor="#DBEAFE"];
+  productcatalogservice [label="productcatalogservice", fillcolor="#FFEDD5"];
+  recommendationservice [label="recommendationservice", fillcolor="#FFEDD5"];
+
+  frontendservice -> productcatalogservice [label="84,412", penwidth=4.69, color="#475569"];
+  frontendservice -> currencyservice [label="52,421", penwidth=2.91, color="#475569"];
+  frontendservice -> recommendationservice [label="12,929", penwidth=1.4, color="#475569"];
+  frontendservice -> checkoutservice [label="669", penwidth=1.4, color="#475569"];
+  recommendationservice -> productcatalogservice [label="12,929", penwidth=1.4, color="#475569"];
+  checkoutservice -> currencyservice [label="2,323", penwidth=1.4, color="#475569"];
+  checkoutservice -> productcatalogservice [label="1,655", penwidth=1.4, color="#475569"];
+  checkoutservice -> paymentservice [label="669", penwidth=1.4, color="#475569"];
+  checkoutservice -> emailservice [label="669", penwidth=1.4, color="#475569"];
+
+  legend1 -> legend2 [style=invis];
+}
